@@ -1,0 +1,29 @@
+# AetherNode X1 Edge Inference Appliance — Technical Specifications (Rev 2.4)
+Document ID: SPEC-ANX1-2026
+Release Status: Production Baseline
+Last Updated: 2026-10-15
+
+## 1. Compute & Memory Architecture
+- Primary SoC: Quad-core ARM Cortex-A78AE @ 2.2 GHz with integrated 40 TOPS INT8 NPU.
+- System Memory: 16 GB LPDDR5 ECC RAM (soldered, dual-channel, 6400 MT/s).
+- Onboard Storage: 256 GB NVMe M.2 2242 industrial-grade SSD (rated -40C to 85C).
+- Maximum Concurrent Local Models: Up to 2 quantized 8B-parameter models in 4-bit GGUF format.
+
+## 2. Power, Thermal & Battery Backup
+- Nominal DC Input: 24 V DC (acceptable range: 18 V to 36 V DC) via locking 2-pin terminal.
+- Typical Inference Power Draw: 18 W under steady-state token generation.
+- Peak Power Draw: 32 W during simultaneous NPU inference and NVMe write bursts.
+- Internal Supercapacitor / LiFePO4 Holdover Battery: 45 minutes of graceful shutdown runtime at 12 W standby load.
+- Cooling Design: Fanless passive aluminum chassis; maximum surface temperature 62 C at 40 C ambient.
+
+## 3. Networking, API & Latency Guarantees
+- Ethernet Interfaces: Dual 2.5 GbE RJ45 ports with hardware IEEE 1588 PTP timestamping.
+- Wireless Connectivity: Optional M.2 Key-E Wi-Fi 6E module; Bluetooth disabled in high-security profile.
+- Local REST/gRPC API Rate Limit: 120 requests per minute per client API key; burst cap 25 concurrent streams.
+- End-to-End First-Token Latency SLA: <= 180 ms for 4B-parameter models and <= 420 ms for 8B-parameter models at prompt length <= 1024 tokens.
+
+## 4. Security & Data Residency Policy
+- Encryption at Rest: AES-256-XTS hardware volume encryption unlocked via discrete TPM 2.0.
+- Transport Security: Mandatory TLS 1.3 with mutual authentication (mTLS) for cluster sync.
+- Cloud Telemetry: Strictly disabled by default; zero outbound network calls allowed in air-gapped deployment mode.
+- Audit Retention: Local append-only JSONL audit logs retained for 90 days before automated rotation.
